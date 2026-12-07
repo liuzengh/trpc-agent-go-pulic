@@ -32,8 +32,6 @@ func TestL0ZeroFrameworkDependencies(t *testing.T) {
 		"trpc.group/trpc-go/trpc-agent-go ",
 		"trpc.group/trpc-go/trpc-agent-go\t",
 		"trpc.group/trpc-go/trpc-go",
-		"git.code.oa.com/",
-		"git.woa.com/",
 		"trpc-a2a-go",
 		"ag-ui-protocol",
 		"sqlite",

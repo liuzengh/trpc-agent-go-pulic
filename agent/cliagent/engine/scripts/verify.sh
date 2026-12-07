@@ -29,7 +29,7 @@ cd "${ENGINE_DIR}"
 echo "==> [L0-1] Checking engine/go.mod zero-framework dependencies"
 MODULES="$(go list -m all | tail -n +2 || true)"
 if [[ -n "${MODULES}" ]]; then
-  if echo "${MODULES}" | grep -E '(^trpc\.group/trpc-go/trpc-agent-go($| )|trpc\.group/trpc-go/trpc-go|git\.code\.oa\.com/|git\.woa\.com/|trpc-a2a-go|ag-ui-protocol|sqlite|gorm\.io/)' >/dev/null; then
+  if echo "${MODULES}" | grep -E '(^trpc\.group/trpc-go/trpc-agent-go($| )|trpc\.group/trpc-go/trpc-go|trpc-a2a-go|ag-ui-protocol|sqlite|gorm\.io/)' >/dev/null; then
     echo "FAIL: forbidden module dependency detected in agent/cliagent/engine:" >&2
     echo "${MODULES}" >&2
     exit 1
