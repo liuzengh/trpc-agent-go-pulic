@@ -40,6 +40,22 @@ cd agent/cliagent/engine
 ./scripts/verify.sh --strict
 ```
 
+## Claude / Codex 会话恢复
+
+`driver/claude` 与 `driver/codex` 均通过可选 SPI `engine.CheckpointRestorer` 实现无状态跨进程恢复：
+
+- **Claude 驱动**：可恢复轮次结束时，将当前会话的原生 transcript（`projects/<slug>/<sessionID>.jsonl` 及子目录）gzip 压缩至 `Checkpoint.Data`；仅在冷启动/回收后恢复时（未命中进程池）写入新 Dedicated `CLAUDE_CONFIG_DIR`，再执行原生 `--resume`。
+- **Codex 驱动**：可恢复轮次结束时，仅将当前线程的 rollout 文件（`sessions/**/rollout-*-<threadID>.jsonl`）gzip 压缩至 `Checkpoint.Data`（绝不打包 SQLite、凭证、配置或其他线程）；冷启动 `Resume` 或 `Fork` 时还原进新 Dedicated `CODEX_HOME`，再调用 `thread/resume` 或 `thread/fork`。
+- 两者快照原生文件总大小上限均为 64 MiB，且严格拦截路径穿越与外部符号链接；文件缺失、读取失败或超限时该轮次返回明确失败，不产出残缺 `Checkpoint`。
+
+真实 CLI 回归测试覆盖空闲回收、引擎重启（及 Codex `Fork`）后回忆上一轮内容：
+
+```bash
+cd agent/cliagent/engine
+go test -tags=live_claude ./driver/claude -run TestLiveClaudeResumeAfterEviction -v
+go test -tags=live_codex ./driver/codex -run TestLiveCodexResumeAfterEviction -v
+```
+
 ## 设计文档阅读顺序
 
 1. **先读 [docs/00-overview-and-playbook.md](./docs/00-overview-and-playbook.md)**：1 分钟了解项目定位、4 条架构红线、实体模型与分期路线。

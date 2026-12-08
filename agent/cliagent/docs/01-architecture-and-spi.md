@@ -79,7 +79,7 @@ type HotController interface {
 | --- | --- |
 | **`WorkDir`** | 必填绝对路径；由上层编排器决定是共享协作目录还是独立 `git worktree`，`engine` 不代管 worktree 生命周期 |
 | **`Auth`** | 显式凭证（API Key / Token / BaseURL / ExtraEnv）；**严禁隐式继承宿主未声明凭证** |
-| **`Overlay`** | L3 动态层（Model、Prompt、Skills、MCP、白名单 EnvVars、Dedicated Profile 根）；与 L1 环境静态层、L2 仓库层叠加投影，**严禁污染环境全局目录与 `WorkDir`** |
+| **`Overlay`** | L3 动态层（Model、ReasoningEffort、Prompt、Skills、MCP、白名单 EnvVars、Dedicated Profile 根）；与 L1 环境静态层、L2 仓库层叠加投影，**严禁污染环境全局目录与 `WorkDir`** |
 | **`Tools`** | 宿主 Go 函数 `HostTool{Name, Description, InputSchema, Timeout, Invoke}`；由 `toolgateway` 经本地 Loopback MCP 暴露（`engine/tool` 另提供泛型 `Define[In, Out]` 语法糖） |
 | **`Policy`** | 三档 HITL 与权限规则（优先映射原生模式，客户端代答需显式 opt-in） |
 | **`Sandbox`** | 默认 `SandboxNone`（环境即外层沙箱）；仅非隔离宿主机按需显式透传 CLI 原生命令沙箱 |
@@ -145,3 +145,11 @@ type Driver interface {
 
 - **实现自由度**：本文件未写死的内部细节（如缓冲队列实现、锁颗粒度、Profile 内部文件布局辅助结构、默认超时数值）由 Coding Agent 按 Go 惯用法与清晰性自主实现，**前提是 100% 满足第 4 节全部 5 条不变量并通过 `-race` 与 Conformance 验证**。
 - **变更熔断**：若在编码中发现需要增删 Caller API 或 Driver SPI 顶层方法、或放宽任意一条不变量，必须暂停并向人类提出修改理由与影响面。
+
+### 模型推理强度
+
+`EnvOverlay.ReasoningEffort` 表示 CLI 原生的模型推理强度，空值保留 CLI 默认值。
+`Capabilities.Context.ReasoningEffort` 为独立设置能力门禁；不支持时拒绝非空值。
+`InspectReport.Models` 的 `ReasoningEfforts` / `DefaultReasoningEffort` 来自 CLI
+通告，不把一个模型的档位套用到其他模型。更新 Overlay 后通过既有 BootFingerprint
+重启接力生效，保持 Checkpoint 兼容；不改变历史中的加密推理记录。

@@ -1,0 +1,22 @@
+{
+  "configOptions": [
+    {
+      "id": "model",
+      "name": "Model",
+      "description": "Controls which model variant is used for responses",
+      "category": "model",
+      "type": "select",
+      "currentValue": "auto-smart[optimize_for=balanced]",
+      "options": [
+        {
+          "value": "auto-smart[optimize_for=balanced]",
+          "name": "Auto Balance"
+        },
+        {
+          "value": "grok-4.7[context=256k,reasoning_effort=high,fast=true]",
+          "name": "grok-4.7"
+        }
+      ]
+    }
+  ]
+}

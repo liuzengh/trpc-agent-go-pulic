@@ -26,8 +26,20 @@ done
 
 cd "${ENGINE_DIR}"
 
+GO_BIN="${GO_BIN:-go}"
+if ! "${GO_BIN}" version 2>/dev/null | grep -Eq 'go1\.(2[5-9]|[3-9][0-9])'; then
+  CACHED_GO="$(go env GOMODCACHE 2>/dev/null)/golang.org/toolchain@v0.0.1-go1.26.11.linux-amd64/bin/go"
+  if [[ -x "${CACHED_GO}" ]]; then
+    GO_BIN="${CACHED_GO}"
+  else
+    export GOTOOLCHAIN=auto
+  fi
+fi
+
+echo "==> Using toolchain: $("${GO_BIN}" version)"
+
 echo "==> [L0-1] Checking engine/go.mod zero-framework dependencies"
-MODULES="$(go list -m all | tail -n +2 || true)"
+MODULES="$("${GO_BIN}" list -m all | tail -n +2 || true)"
 if [[ -n "${MODULES}" ]]; then
   if echo "${MODULES}" | grep -E '(^trpc\.group/trpc-go/trpc-agent-go($| )|trpc\.group/trpc-go/trpc-go|trpc-a2a-go|ag-ui-protocol|sqlite|gorm\.io/)' >/dev/null; then
     echo "FAIL: forbidden module dependency detected in agent/cliagent/engine:" >&2
@@ -47,15 +59,15 @@ fi
 echo "PASS: gofmt clean"
 
 echo "==> [L0-3] Running go vet"
-go vet ./...
+"${GO_BIN}" vet ./...
 echo "PASS: go vet clean"
 
 if [[ "${STRICT}" -eq 1 ]]; then
   echo "==> [L0+L1+L2] Running strict offline test suite (-race -count=5)"
-  go test -race -count=5 ./...
+  "${GO_BIN}" test -race -count=5 ./...
 else
   echo "==> [L0+L1+L2] Running offline test suite (-race -count=1)"
-  go test -race -count=1 ./...
+  "${GO_BIN}" test -race -count=1 ./...
 fi
 
 echo "==> ALL VERIFICATION GATES PASSED"
