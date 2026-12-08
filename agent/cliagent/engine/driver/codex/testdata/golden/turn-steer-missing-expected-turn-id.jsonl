@@ -1,0 +1,2 @@
+{"id": 2, "method": "turn/steer", "params": {"threadId": "thread-placeholder", "turnId": "turn-placeholder", "input": [{"type": "text", "text": "next-msg"}]}}
+{"error": {"code": -32600, "message": "Invalid request: missing field `expectedTurnId`"}, "id": 2}

@@ -1,0 +1,2 @@
+{"method": "error", "params": {"error": {"message": "", "codexErrorInfo": "other", "additionalDetails": null, "misalignment": null}, "willRetry": false, "threadId": "thread-placeholder", "turnId": "turn-placeholder"}}
+{"method": "turn/completed", "params": {"threadId": "thread-placeholder", "turn": {"id": "turn-placeholder", "rootTurnId": "turn-placeholder", "items": [], "itemsView": "notLoaded", "status": "failed", "error": {"message": "", "codexErrorInfo": "other", "additionalDetails": null, "misalignment": null}}}}

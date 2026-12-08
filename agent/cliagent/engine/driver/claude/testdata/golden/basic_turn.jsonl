@@ -1,0 +1,5 @@
+{"type":"control_response","response":{"subtype":"success","request_id":"init-1","response":{"claude_code_version":"2.1.332","current_permission_mode":"default","models":[{"value":"default","resolvedModel":"claude-opus-5-5","displayName":"Default"}]}}}
+{"type":"system","subtype":"init","cwd":"<workspace>","session_id":"claude-golden-sess-1","model":"claude-haiku-5-5","permissionMode":"default","claude_code_version":"2.1.332"}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Checking request."}},"session_id":"claude-golden-sess-1"}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"OK"}},"session_id":"claude-golden-sess-1"}
+{"type":"result","subtype":"success","is_error":false,"api_error_status":null,"terminal_reason":"completed","session_id":"claude-golden-sess-1","total_cost_usd":0.0025,"usage":{"input_tokens":10,"output_tokens":4,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens_details":{"thinking_tokens":2}},"result":"OK"}

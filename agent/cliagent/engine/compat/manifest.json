@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-07",
+  "drivers": {
+    "claude": {
+      "min_supported": "2.0.0",
+      "verified_pinned": "2.1.332",
+      "rules": [
+        {
+          "range": ">=2.1.0",
+          "status": "supported",
+          "note": "Verified bidirectional stream-json control protocol (2.1.x)"
+        },
+        {
+          "range": ">=2.0.0 <2.1.0",
+          "status": "warn",
+          "note": "Older 2.0.x build; some 2.1.x streaming and steer features may be unavailable"
+        },
+        {
+          "range": "<2.0.0",
+          "status": "blocked",
+          "note": "Unsupported legacy Claude Code CLI (<2.0.0)"
+        }
+      ]
+    },
+    "codex": {
+      "min_supported": "0.100.0",
+      "verified_pinned": "0.169.1",
+      "rules": [
+        {
+          "range": ">=0.150.0",
+          "status": "supported",
+          "note": "Verified codex app-server JSON-RPC protocol"
+        },
+        {
+          "range": ">=0.100.0 <0.150.0",
+          "status": "warn",
+          "note": "Older codex app-server build; some HITL or steer RPCs may differ"
+        },
+        {
+          "range": "<0.100.0",
+          "status": "blocked",
+          "note": "Unsupported legacy Codex CLI without modern app-server"
+        }
+      ]
+    },
+    "acp": {
+      "min_supported": "0.1.0",
+      "verified_pinned": "2.186.0",
+      "rules": [
+        {
+          "range": ">=0.1.0",
+          "status": "supported",
+          "note": "Standard ACP protocol negotiated dynamically via initialize"
+        }
+      ]
+    }
+  }
+}
